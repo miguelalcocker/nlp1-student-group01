@@ -1,0 +1,25 @@
+== temperature fitted on the tuning sample: {'qwen0.5-0shot': 1.96, 'qwen1.5-0shot': 1.26, 'olmo1-1shot': 2.29, 'lora': 1.06}
+== per set: acc | ECE raw -> scaled | NLL raw -> scaled | acc of most confident 50% / 80% | AURC
+p2 pool         validation_matched  acc  65.1 | ECE   1.8 ->   1.8 | NLL 0.794 -> 0.794 | top50%  79.0 top80%  70.2 | AURC  20.2
+p2 pool         snli                acc  53.6 | ECE  10.9 ->  10.9 | NLL 1.013 -> 1.013 | top50%  61.7 top80%  56.7 | AURC  36.4
+p2 pool         anli                acc  28.8 | ECE  33.9 ->  33.9 | NLL 1.536 -> 1.536 | top50%  27.1 top80%  28.1 | AURC  73.9
+p2 rnn          validation_matched  acc  72.0 | ECE   2.1 ->   2.1 | NLL 0.666 -> 0.666 | top50%  87.4 top80%  78.5 | AURC  13.3
+p2 rnn          snli                acc  62.2 | ECE   6.4 ->   6.4 | NLL 0.859 -> 0.859 | top50%  75.1 top80%  67.2 | AURC  24.0
+p2 rnn          anli                acc  27.3 | ECE  36.2 ->  36.2 | NLL 1.610 -> 1.610 | top50%  24.0 top80%  26.1 | AURC  76.7
+qwen0.5-0shot   validation_matched  acc  65.6 | ECE  12.4 ->   2.7 | NLL 0.838 -> 0.746 | top50%  78.3 top80%  70.1 | AURC  21.2
+qwen0.5-0shot   snli                acc  78.9 | ECE   2.6 ->  10.8 | NLL 0.561 -> 0.574 | top50%  89.4 top80%  84.2 | AURC  10.9
+qwen0.5-0shot   anli                acc  32.2 | ECE  40.2 ->  27.1 | NLL 2.017 -> 1.395 | top50%  33.4 top80%  32.1 | AURC  65.7
+qwen1.5-0shot   validation_matched  acc  78.3 | ECE   1.5 ->   4.3 | NLL 0.553 -> 0.550 | top50%  91.7 top80%  84.4 | AURC   9.4
+qwen1.5-0shot   snli                acc  84.9 | ECE   2.9 ->   6.5 | NLL 0.458 -> 0.456 | top50%  94.3 top80%  90.8 | AURC   7.6
+qwen1.5-0shot   anli                acc  39.8 | ECE  32.8 ->  28.3 | NLL 1.727 -> 1.503 | top50%  44.9 top80%  41.5 | AURC  54.6
+olmo1-1shot     validation_matched  acc  75.7 | ECE  10.5 ->   4.5 | NLL 0.745 -> 0.618 | top50%  90.2 top80%  82.0 | AURC  10.8
+olmo1-1shot     snli                acc  82.5 | ECE   7.4 ->   5.9 | NLL 0.559 -> 0.483 | top50%  94.8 top80%  88.3 | AURC   6.5
+olmo1-1shot     anli                acc  33.7 | ECE  47.3 ->  31.7 | NLL 2.826 -> 1.581 | top50%  31.8 top80%  32.9 | AURC  68.7
+lora            validation_matched  acc  86.8 | ECE   0.9 ->   0.7 | NLL 0.342 -> 0.341 | top50%  98.0 top80%  93.7 | AURC   3.5
+lora            snli                acc  83.7 | ECE   1.8 ->   1.2 | NLL 0.420 -> 0.419 | top50%  96.2 top80%  90.4 | AURC   5.2
+lora            anli                acc  31.7 | ECE  39.7 ->  38.6 | NLL 1.745 -> 1.688 | top50%  27.5 top80%  30.6 | AURC  72.5
+
+== agreement of LoRA and Qwen 1.5B 0-shot as a signal (first run of each)
+validation_matched  agree  78.3% | LoRA acc: all  86.8, on agreed  92.5, on as many most-confident  94.1 | disagreed: LoRA  66.6, Qwen  27.4
+snli                agree  81.0% | LoRA acc: all  83.3, on agreed  92.9, on as many most-confident  90.1 | disagreed: LoRA  42.5, Qwen  50.6
+anli                agree  51.3% | LoRA acc: all  31.5, on agreed  34.9, on as many most-confident  27.2 | disagreed: LoRA  28.0, Qwen  45.0

@@ -1,0 +1,32 @@
+[project]
+name = "nlp1-student-group01"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "accelerate>=1.16.0",
+    "arviz>=1",
+    "baycomp>=1.0.3",
+    "certifi>=2026.1.4",
+    "datasets>=5.1.0",
+    "ipywidgets>=8.1.9",
+    "jax>=0.12.0.1",
+    "jupyter>=1.1.1",
+    "matplotlib>=3.11.2",
+    "nltk>=3.10.4",
+    "numpy>=2.5.4",
+    "numpyro>=0.22.0",
+    "pandas>=3.1.0",
+    "peft>=0.22.0",
+    "protobuf>=7.36.2",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.18.1",
+    "seaborn>=0.13.2",
+    "sentencepiece>=0.2.3",
+    "tabulate>=0.10.0",
+    "textstat>=0.7.13",
+    "tokenizers>=0.23.3",
+    "torch>=2.14.1",
+    "tqdm>=4.70.1",
+    "transformers>=5.24.1",
+    "trl>=1.19.0",
+]

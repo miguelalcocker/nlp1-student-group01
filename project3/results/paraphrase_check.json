@@ -1,0 +1,22 @@
+{
+ "p40": {
+  "mutual_entailment": 0.65,
+  "words_changed": 0.40876332644606833,
+  "identical": 0.015833333333333335
+ },
+ "p80": {
+  "mutual_entailment": 0.39916666666666667,
+  "words_changed": 0.5823511651021234,
+  "identical": 0.005833333333333334
+ },
+ "h40": {
+  "mutual_entailment": 0.7491666666666666,
+  "words_changed": 0.3997413007421243,
+  "identical": 0.034166666666666665
+ },
+ "h80": {
+  "mutual_entailment": 0.5116666666666667,
+  "words_changed": 0.5511228494551487,
+  "identical": 0.009166666666666667
+ }
+}

@@ -1,0 +1,185 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+\setbeamertemplate{navigation symbols}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,array,colortbl,xspace}
+\usetheme{MIT}
+\graphicspath{{../results/figures/}}
+
+\definecolor{ink}{HTML}{1F2933}
+\definecolor{muted}{HTML}{616E7C}
+\definecolor{accent}{HTML}{A31F34}
+\definecolor{soft}{HTML}{E8EDF2}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamerfont{frametitle}{size=\normalsize,series=\bfseries}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.05}
+
+\newcommand{\hd}[1]{{\fontsize{7.2}{8.4}\selectfont\bfseries\color{accent}#1}\par\vspace{1.5pt}}
+\newcommand{\body}{\fontsize{6.4}{7.6}\selectfont}
+\newcommand{\best}[1]{\cellcolor{soft}\textbf{#1}}
+\newcommand{\src}[1]{\vfill\vspace{5pt}{\fontsize{6.5}{7.5}\selectfont\color{muted}#1\par}\vspace{1pt}}
+\newcommand{\pp}{\,pp\xspace}
+\newcommand{\sd}[1]{{\color{muted}\fontsize{5.5}{6}\selectfont\,$\pm$#1}}
+
+\author[Alcocer, Bhathawala, Jayasimha]{Alcocer, Bhathawala, Jayasimha}
+\title[NLP1 Project 3: MNLI with LLMs]{NLP1 Project 3}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[t]{Q1 Prompting: the answer format matters more than the demonstrations}
+\vspace{-6pt}
+\centerline{\includegraphics[height=.42\textheight]{q1_prompting.pdf}}
+\vspace{-2pt}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.34\textwidth}
+\hd{Classifier: score the 3 answers, not parse}
+{\body Prediction = most probable complete answer, $\log p(\text{answer}+\langle\text{eot}\rangle\mid\text{prompt})$:
+always a valid label, and a probability for Q5. Equal to greedy decoding within 0.2\pp (62.4 vs 62.3, yes/maybe/no);
+sampling loses up to 4\pp at $T{=}1$, a 5-sample vote does not beat greedy. fp32 weights: in bf16, 1.6\% of predictions changed with batch padding.\par}
+\end{column}
+\begin{column}{.32\textwidth}
+\hd{Framing and instruction}
+{\body Best format differs per model: yes/maybe/no for Qwen 0.5B, A/B/C for Qwen 1.5B (76.9), the label word for OLMo-2 (75.4, 1-shot).
+True/Neither/False collapses to ``Neither''; SmolLM2 360M is near chance in every format.
+Instruction wording: $-4$ to $+17$\pp (label word: 48.4 $\to$ 65.9).\par}
+\end{column}
+\begin{column}{.30\textwidth}
+\hd{Demonstrations: number, choice, order}
+{\body Help A/B/C and label words (+20, +15\pp at 8 per label), not yes/maybe/no ($-3.5$).
+Most similar (TF-IDF) $\approx$ random at 4. Order alone: A/B/C 35--64\%, yes/maybe/no 58--68\%.
+Few-shot hurts Qwen 1.5B ($-11$, A/B/C).\par}
+\end{column}
+\end{columns}
+\src{Code: \href{https://github.com/miguelalcocker/nlp1-student-group01/tree/main/project3}{github.com/miguelalcocker/nlp1-student-group01/tree/main/project3}. AI use: \texttt{project3/AI\_USE.md}.
+Tuning sample: 3,000 pairs of the held-out tuning premises (SE $\approx$ 0.9\pp); $\pm$ SD over 3 demonstration draws. 224 prompt settings; instruction and demonstration grids on Qwen2.5-0.5B-Instruct.
+OLMo-2: second family, open data. Newer Qwen, default prompts, 0-shot, thinking off: Qwen3 0.6B/1.7B 47.4/71.7, Qwen3.5 0.8B/2B 55.8/74.6 (Qwen2.5 62.4/76.9): one setting, not a ranking.}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[t]{Q2 LoRA: data is the lever; hyper-parameters move $<$1\,pp}
+\vspace{-6pt}
+\centerline{\includegraphics[height=.44\textheight]{q2_lora.pdf}}
+\vspace{-2pt}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.36\textwidth}
+\hd{Search: one change at a time, then combine}
+{\body Base = course settings (r 8, $\alpha$ 16, attention, lr $2\!\cdot\!10^{-4}$, 1 epoch), 16k pairs, loss on the answer only:
+81.5\%. Every change within $[-1.4, +0.7]$\pp; loss on all tokens $-1.4$\pp at 2$\times$ memory; lr $10^{-3}$ unstable (SD 1.6).
+At 64k: r 32, $\alpha$ 64, all projections $+1.7$\pp over base (84.7\sd{0.1}).\par}
+\end{column}
+\begin{column}{.30\textwidth}
+\hd{Training size}
+{\body 1k $\to$ 256k pairs: 76.2 $\to$ 84.9, linear in log(data). 1k LoRA pairs $\approx$ the best prompt (Qwen 1.5B, 76.9).
+Training items 88\% vs tuning 85\%: mild over-fitting in 1 epoch.\par}
+\end{column}
+\begin{column}{.30\textwidth}
+\hd{Resources (A100 40 GB)}
+{\body\centering
+\begin{tabular}{@{}lrr@{}}\toprule
+ & base & chosen\\\midrule
+trainable params & 1.1M & 17.6M\\
+\% of 494M & 0.22 & 3.6\\
+pairs / s (64k) & 250 & 182\\
+peak memory (64k) & 19.5 GB & 26.1 GB\\
+1 epoch, full fold & 19 min$^{\dagger}$ & 25 min\\\bottomrule
+\end{tabular}\par}
+\end{column}
+\end{columns}
+\src{Qwen2.5-0.5B-Instruct, yes/maybe/no prompt, own loop (peft): AdamW, 3\% warm-up, linear decay, bf16 autocast, clip 1.0. Tuning sample; $\pm$ SD over 3 seeds, $\Delta$ paired by seed.
+75 runs on Snellius A100s (on our A40: within 0.15\pp on average, SD 0.5). Peak memory grows with the data (longest batch; full fold 29 GB); $^{\dagger}$base timed at 256k (17.5 min), scaled to 282k. Curves: 600 tuning, 600 training items.}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[t]{Q3 Comparison: LoRA 86.9\%, $+$14.4\,pp over our best project-2 model}
+\vspace{-6pt}
+\centerline{\includegraphics[height=.42\textheight]{q3_systems.pdf}}
+\vspace{-2pt}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.47\textwidth}
+\hd{Same 15 folds as P1/P2; correlated t-test, ROPE 1\pp}
+{\body\centering
+\begin{tabular}{@{}lrrr@{}}\toprule
+B $-$ A & $\Delta$\pp & 95\% int. & P(B$>$A)\\\midrule
+LoRA $-$ Qwen 1.5B 0-shot & 9.9 & [9.7, 10.1] & 1.00\\
+Qwen 1.5B 0-shot $-$ P2 BiLSTM & 4.5 & [4.3, 4.8] & 1.00\\
+OLMo 1-shot $-$ P2 BiLSTM & 2.6 & [1.0, 4.1] & 0.98\\
+Qwen 0.5B 0-shot $-$ P2 pool & 1.0 & [0.7, 1.2] & 0.38$^{*}$\\
+LoRA $-$ Qwen 0.5B 0-shot & 20.7 & [20.5, 21.0] & 1.00\\\bottomrule
+\end{tabular}\par}
+\end{column}
+\begin{column}{.46\textwidth}
+\hd{What each approach buys}
+{\body Prompting needs no labels but a larger model (1.5B: 3$\times$ parameters, 2$\times$ time and memory of 0.5B) and
+is sensitive to the demonstrations drawn (OLMo: SD 1.3\pp across folds vs 0.1--0.2 for the others).
+LoRA needs 282k labels and 25 GPU-minutes per model, then is as cheap as 0-shot at inference.
+CV estimates match the tuning sample (65.9/76.9/75.4 $\to$ 66.1/77.0/75.0): no selection bias.
+Validation matched / mismatched: LoRA 86.8 / 87.1, Qwen 1.5B 78.3 / 79.2.\par}
+\end{column}
+\end{columns}
+\src{Zero-shot systems scored once on the whole CV pool; OLMo 1-shot draws new demonstrations from each training fold and is scored on 5,000 pairs per fold. LoRA trained on each fold's full training part.
+Inference: ms per item scoring 3 options on 3,000 tuning pairs, one A100, fp32 weights with TF32; tok. = mean prompt tokens, GB = peak memory. $^{*}$P(tie) 0.62: undecided at ROPE 1\pp. Demonstrations in LoRA's prompt: $-1.0$\pp (1/label), 3$\times$ slower. Reference: a fine-tuned DeBERTa-v3-base cross-encoder (184M) reports 90.6 on MNLI-m (He et al., 2021).}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[t]{Q4 Robustness: fine-tuning learns MNLI's shortcuts; zero-shot transfers better}
+\vspace{-6pt}
+\centerline{\includegraphics[height=.42\textheight]{q4_robust.pdf}}
+\vspace{-2pt}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.33\textwidth}
+\hd{Domain shift: SNLI and ANLI}
+{\body SNLI (captions): Qwen 1.5B 0-shot 84.9 $\ge$ LoRA 83.7, while 8.5\pp behind on MNLI.
+ANLI (written to fool MNLI-trained models): all near chance; best Qwen 1.5B 0-shot 39.8, LoRA 31.7, P2 27--29.\par}
+\end{column}
+\begin{column}{.33\textwidth}
+\hd{Stress test: HANS (heuristics)}
+{\body Overlapping words $\Rightarrow$ ``entailment''? Models trained on MNLI say yes: P2 gets 2--15\% of the non-entailed cases of every heuristic;
+LoRA 71\% on lexical overlap but 8--16\% on subsequence and constituent. Prompted models: 72--98\% on lexical overlap, but each has its own blind spot.\par}
+\end{column}
+\begin{column}{.30\textwidth}
+\hd{Paraphrases (Dipper)}
+{\body\centering
+\begin{tabular}{@{}lrr@{}}\toprule
+side, lex. div. & faithful & words changed\\\midrule
+premise, 40 & 65\% & 41\%\\
+premise, 80 & 40\% & 58\%\\
+hypothesis, 40 & 75\% & 40\%\\
+hypothesis, 80 & 51\% & 55\%\\\bottomrule
+\end{tabular}\par}
+{\body On faithful ones every system drops 1--11\pp; LoRA flips fewest predictions (10--16\%).\par}
+\end{column}
+\end{columns}
+\src{Faithful = mutual entailment (p $>$ 0.5 both ways) under DeBERTa-v3-large (MNLI+FEVER+ANLI+LingNLI+WANLI), not one of our systems; same items before and after.
+1,200 balanced pairs of validation-matched. LoRA, P2: fold-0 models of 3 CV seeds; prompts: one run. HANS: 30k, 2-way (neutral/contradiction = non-entailment).}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[t]{Q5 Not misleading users: confidence is honest in-domain, inverted out of it}
+\vspace{-6pt}
+\centerline{\includegraphics[height=.42\textheight]{q5_selective.pdf}}
+\vspace{-2pt}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.33\textwidth}
+\hd{Selective prediction (extra mile)}
+{\body Answer only the most confident items: LoRA 98.0\% on half of MNLI-matched, 93.7\% on 80\%.
+On ANLI LoRA's most confident answers are its worst (ECE 40); a threshold set in-domain would show the user wrong answers as certain.\par}
+\end{column}
+\begin{column}{.32\textwidth}
+\hd{Calibration}
+{\body ECE in-domain: LoRA 0.9, Qwen 1.5B 1.5, Qwen 0.5B 12.4, OLMo 10.5; a temperature fitted on the tuning sample brings the last two to 2.7 / 4.5.
+It cannot repair ANLI (27--39 after scaling).\par}
+\end{column}
+\begin{column}{.31\textwidth}
+\hd{Ideas we tested}
+{\body Two different models (LoRA, Qwen 1.5B 0-shot) disagree on 22\% of MNLI, 49\% of ANLI: a cheap shift alarm.
+Answering only when they agree beats LoRA's confidence on SNLI (92.9 vs 90.1) and ANLI (34.9 vs 27.2), not in-domain (92.5 vs 94.1).
+Show HANS-type failures as a known limitation.\par}
+\end{column}
+\end{columns}
+\src{Confidence = probability of the predicted option (3 options renormalised); dotted diagonal: perfect calibration. Coverage curves start at 50 items. ECE: 15 bins, \%.
+Agreement: first run of each system, same items; ``as many most-confident'' = LoRA's top items at the agreement's coverage.}
+\end{frame}
+
+\end{document}
