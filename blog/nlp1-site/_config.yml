@@ -1,0 +1,21 @@
+title: NLP1
+description: "NLP1 @ UvA/MSc-AI"
+
+url: https://nlp-illc.github.io # the base hostname & protocol for your site
+baseurl: /nlp1 # the subpath of your site, e.g. /course/. Leave blank for root
+future: true # allow previewing posts dated in the future (e.g. 2026-12-11)
+
+remote_theme: lorepirri/cayman-blog
+
+header_page_refs:
+  - about
+  - blog
+  - past
+
+plugins:
+  - jekyll-remote-theme
+  - jekyll-feed
+  - jekyll-seo-tag
+
+exclude:
+  - README.md
