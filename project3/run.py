@@ -115,8 +115,13 @@ def final_stages() -> dict[str, list[dict]]:
                for k in (0, 1, 2) for c in (SEEDS if k else (0,))]
     newer = [job(TUNE, model=m, framing=f) for m in ("qwen3-0.6b", "qwen3-1.7b", "qwen3.5-0.8b", "qwen3.5-2b")
              for f in FRAMINGS]
+    # blog post: the size-fold adapters, and the untrained model with the same prompt (0 pairs)
+    sets = ("validation_matched", "hans", "anli")
+    size = [job({"name": v}, model=lora.BASE["model"], framing=j["framing"], adapter=f"lora/{key(j)}")
+            for j in lora.stages()["size-fold"] for v in sets] + \
+           [job({"name": v}, model=lora.BASE["model"], framing=lora.BASE["framing"]) for v in sets]
     return {"final-cv": cv, "final-valid": held, "final-robust": rob, "lora-robust": lrob, "bench": bench,
-            "check-lora-fewshot": fewshot, "check-newer": newer}
+            "check-lora-fewshot": fewshot, "check-newer": newer, "size-robust": size}
 
 
 def canonical(j: dict) -> dict:

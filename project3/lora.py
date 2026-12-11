@@ -63,6 +63,10 @@ def stages():
     # the held-out fold; the adapters of fold 0 (seeds 0-2) are reused for the robustness tests
     s["lora-cv"] = [job({"name": "fold", "seed": sd, "fold": f}, **FINAL, n_train=10**9, seed=sd)
                     for sd in seeds for f in range(run.K)]
+    # blog post: how the shortcut grows with the data. The chosen setting on fold 0 (CV seeds 0-2) with
+    # fewer pairs; the full-fold adapters of lora-cv are the last point of the curve
+    s["size-fold"] = [job({"name": "fold", "seed": sd, "fold": 0}, **FINAL, n_train=n, seed=sd)
+                      for n in (1000, 4000, 16000, 64000) for sd in seeds]
     s["smoke"] = [job(T, n_train=640, seed=0)]
     s["rate"] = [job(T, n_train=8000, seed=0), job(T, n_train=8000, seed=0, batch_size=64)]
     return s

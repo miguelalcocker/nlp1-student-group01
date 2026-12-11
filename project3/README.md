@@ -112,6 +112,19 @@ it would be a third family without a new question.
   setting, not a ranking of the generations: no prompt search, demonstrations, thinking mode or
   fine-tuning for them. We kept Qwen2.5 because it is the course's model.
 
+## Blog post (`../blog/`, post `2026-12-11-group01.md`)
+
+The post follows one thread through the three projects: MNLI's word-overlap shortcut.
+- `python blog.py overlap hans examples size` writes `results/blog_*.txt`; `python blog_figures.py` draws the figures.
+- **New runs:**
+  - `python lora.py size-fold`: the final LoRA setting on fold 0 with 1k, 4k, 16k and 64k pairs, 3 seeds.
+  - `python run.py size-robust`: those adapters, and the untrained model with the same prompt, on MNLI-m, HANS and ANLI. Snellius, about 1.6 GPU-hours.
+- **Results:**
+  - Before training the model barely follows overlap (HANS entailed 68%, not entailed 60%).
+  - After 1k pairs it does: 98% vs 14%.
+  - More data repairs only the lexical-overlap pairs (12% at 16k, 71% at 282k).
+  - Subsequence and constituent pairs stay below 20% at every size.
+
 ## Compute
 
 - **gpuserver2 (one A40, shared):** prompting (Q1 grid, final systems, robustness), Dipper and its

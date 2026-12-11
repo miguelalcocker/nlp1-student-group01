@@ -1,0 +1,17 @@
+HANS non-entailed items (5k per heuristic): accuracy %, mean P(entailment) when it answers entailment %, % of items with P(entailment) > 90%; mean over runs
+           system       heuristic  acc  conf_when_wrong  wrong_over_90  runs
+        P2 BiLSTM lexical_overlap  1.8             90.0           63.0     3
+        P2 BiLSTM     subsequence  5.3             85.8           43.7     3
+        P2 BiLSTM     constituent  5.1             85.8           48.1     3
+Qwen 1.5B, 0-shot lexical_overlap 95.4             71.1            0.5     1
+Qwen 1.5B, 0-shot     subsequence 35.6             85.9           33.2     1
+Qwen 1.5B, 0-shot     constituent 16.3             86.7           45.8     1
+OLMo-2 1B, 1-shot lexical_overlap 97.8             54.1            0.0     1
+OLMo-2 1B, 1-shot     subsequence 54.9             78.9           14.1     1
+OLMo-2 1B, 1-shot     constituent 44.6             79.0           18.7     1
+Qwen 0.5B, 0-shot lexical_overlap 71.9             83.1           14.7     1
+Qwen 0.5B, 0-shot     subsequence 87.1             64.6            0.2     1
+Qwen 0.5B, 0-shot     constituent 77.3             67.4            0.6     1
+ Qwen 0.5B + LoRA lexical_overlap 70.7             69.0            4.9     3
+ Qwen 0.5B + LoRA     subsequence 16.2             89.1           58.7     3
+ Qwen 0.5B + LoRA     constituent  7.9             87.4           56.2     3

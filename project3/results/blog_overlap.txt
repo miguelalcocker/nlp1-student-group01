@@ -1,0 +1,9 @@
+MNLI train, 392702 pairs; overlap = share of hypothesis words found in the premise
+     bin      n  share  entailment  neutral  contradiction
+   0-20%  41180  0.105       0.134    0.501          0.365
+  20-40%  96403  0.245       0.182    0.452          0.366
+  40-60% 120890  0.308       0.291    0.354          0.355
+  60-80%  91188  0.232       0.465    0.221          0.314
+80-<100%  33347  0.085       0.645    0.103          0.253
+    100%   9694  0.025       0.901    0.031          0.068
+all hypothesis words in premise: 2.5% of pairs, of which entailment 90.1% (all pairs: 33.3%)

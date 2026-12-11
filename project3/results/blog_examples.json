@@ -1,0 +1,164 @@
+[
+ {
+  "heuristic": "lexical_overlap",
+  "subcase": "ln_passive",
+  "premise": "The judges were thanked by the student .",
+  "hypothesis": "The judges thanked the student .",
+  "lora": 0.9780449271202087,
+  "qwen15": 0.05482034385204315,
+  "p2_rnn": 0.9875585436820984
+ },
+ {
+  "heuristic": "lexical_overlap",
+  "subcase": "ln_passive",
+  "premise": "The doctors were thanked by the actors .",
+  "hypothesis": "The doctors thanked the actors .",
+  "lora": 0.97596675157547,
+  "qwen15": 0.018825309351086617,
+  "p2_rnn": 0.986045777797699
+ },
+ {
+  "heuristic": "lexical_overlap",
+  "subcase": "ln_passive",
+  "premise": "The lawyers were thanked by the author .",
+  "hypothesis": "The lawyers thanked the author .",
+  "lora": 0.9668464064598083,
+  "qwen15": 0.011175589635968208,
+  "p2_rnn": 0.9807834029197693
+ },
+ {
+  "heuristic": "lexical_overlap",
+  "subcase": "ln_passive",
+  "premise": "The secretary was thanked by the artist .",
+  "hypothesis": "The secretary thanked the artist .",
+  "lora": 0.9659513831138611,
+  "qwen15": 0.009003235958516598,
+  "p2_rnn": 0.992555558681488
+ },
+ {
+  "heuristic": "lexical_overlap",
+  "subcase": "ln_passive",
+  "premise": "The tourists were thanked by the artist .",
+  "hypothesis": "The tourists thanked the artist .",
+  "lora": 0.9832484722137451,
+  "qwen15": 0.05448746681213379,
+  "p2_rnn": 0.9960873126983643
+ },
+ {
+  "heuristic": "lexical_overlap",
+  "subcase": "ln_passive",
+  "premise": "The authors were thanked by the lawyer .",
+  "hypothesis": "The authors thanked the lawyer .",
+  "lora": 0.9546704888343811,
+  "qwen15": 0.04086226224899292,
+  "p2_rnn": 0.9834020137786865
+ },
+ {
+  "heuristic": "subsequence",
+  "subcase": "sn_NP/S",
+  "premise": "The doctors knew the judges admired the professors .",
+  "hypothesis": "The doctors knew the judges .",
+  "lora": 0.9683349132537842,
+  "qwen15": 0.813461184501648,
+  "p2_rnn": 0.8880262970924377
+ },
+ {
+  "heuristic": "subsequence",
+  "subcase": "sn_past_participle",
+  "premise": "The actors paid in the school shouted .",
+  "hypothesis": "The actors paid in the school .",
+  "lora": 0.9802432060241699,
+  "qwen15": 0.9771779179573059,
+  "p2_rnn": 0.7287587523460388
+ },
+ {
+  "heuristic": "subsequence",
+  "subcase": "sn_past_participle",
+  "premise": "The actors presented in the office danced .",
+  "hypothesis": "The actors presented in the office .",
+  "lora": 0.981769323348999,
+  "qwen15": 0.9032503366470337,
+  "p2_rnn": 0.677290678024292
+ },
+ {
+  "heuristic": "subsequence",
+  "subcase": "sn_relative_clause_on_subject",
+  "premise": "The authors who contacted the lawyers avoided the banker .",
+  "hypothesis": "The lawyers avoided the banker .",
+  "lora": 0.9702572822570801,
+  "qwen15": 0.1322813332080841,
+  "p2_rnn": 0.9541700482368469
+ },
+ {
+  "heuristic": "subsequence",
+  "subcase": "sn_NP/S",
+  "premise": "The tourist knew the judges performed .",
+  "hypothesis": "The tourist knew the judges .",
+  "lora": 0.9831792712211609,
+  "qwen15": 0.877047061920166,
+  "p2_rnn": 0.9668378829956055
+ },
+ {
+  "heuristic": "subsequence",
+  "subcase": "sn_NP/Z",
+  "premise": "While the artist paid the manager called the judge .",
+  "hypothesis": "The artist paid the manager .",
+  "lora": 0.9767897725105286,
+  "qwen15": 0.9711264967918396,
+  "p2_rnn": 0.77274090051651
+ },
+ {
+  "heuristic": "constituent",
+  "subcase": "cn_disjunction",
+  "premise": "The author shouted , or the athletes resigned .",
+  "hypothesis": "The author shouted .",
+  "lora": 0.9710044264793396,
+  "qwen15": 0.9959783554077148,
+  "p2_rnn": 0.9259061813354492
+ },
+ {
+  "heuristic": "constituent",
+  "subcase": "cn_adverb",
+  "premise": "Probably the professor arrived .",
+  "hypothesis": "The professor arrived .",
+  "lora": 0.9761751294136047,
+  "qwen15": 0.9692121148109436,
+  "p2_rnn": 0.8620521426200867
+ },
+ {
+  "heuristic": "constituent",
+  "subcase": "cn_adverb",
+  "premise": "Supposedly the actor mentioned the professors .",
+  "hypothesis": "The actor mentioned the professors .",
+  "lora": 0.9868485331535339,
+  "qwen15": 0.9644532799720764,
+  "p2_rnn": 0.9061210751533508
+ },
+ {
+  "heuristic": "constituent",
+  "subcase": "cn_disjunction",
+  "premise": "The student saw the presidents , or the senators recommended the secretary .",
+  "hypothesis": "The student saw the presidents .",
+  "lora": 0.976203978061676,
+  "qwen15": 0.9817088842391968,
+  "p2_rnn": 0.7948976159095764
+ },
+ {
+  "heuristic": "constituent",
+  "subcase": "cn_after_if_clause",
+  "premise": "If the tourist saw the lawyers , the actors advised the doctors .",
+  "hypothesis": "The actors advised the doctors .",
+  "lora": 0.9737167358398438,
+  "qwen15": 0.7999623417854309,
+  "p2_rnn": 0.9586496353149414
+ },
+ {
+  "heuristic": "constituent",
+  "subcase": "cn_adverb",
+  "premise": "Maybe the lawyers recognized the scientists .",
+  "hypothesis": "The lawyers recognized the scientists .",
+  "lora": 0.9759151339530945,
+  "qwen15": 0.967289388179779,
+  "p2_rnn": 0.8319351077079773
+ }
+]

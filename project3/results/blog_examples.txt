@@ -1,0 +1,21 @@
+lexical_overlap: 16 non-entailed items with P(ent) > 95% for all 3 LoRA seeds
+  [ln_passive] P: The judges were thanked by the student . | H: The judges thanked the student . | LoRA 0.978 Qwen1.5B 0.055 BiLSTM 0.988
+  [ln_passive] P: The doctors were thanked by the actors . | H: The doctors thanked the actors . | LoRA 0.976 Qwen1.5B 0.019 BiLSTM 0.986
+  [ln_passive] P: The lawyers were thanked by the author . | H: The lawyers thanked the author . | LoRA 0.967 Qwen1.5B 0.011 BiLSTM 0.981
+  [ln_passive] P: The secretary was thanked by the artist . | H: The secretary thanked the artist . | LoRA 0.966 Qwen1.5B 0.009 BiLSTM 0.993
+  [ln_passive] P: The tourists were thanked by the artist . | H: The tourists thanked the artist . | LoRA 0.983 Qwen1.5B 0.054 BiLSTM 0.996
+  [ln_passive] P: The authors were thanked by the lawyer . | H: The authors thanked the lawyer . | LoRA 0.955 Qwen1.5B 0.041 BiLSTM 0.983
+subsequence: 1892 non-entailed items with P(ent) > 95% for all 3 LoRA seeds
+  [sn_NP/S] P: The doctors knew the judges admired the professors . | H: The doctors knew the judges . | LoRA 0.968 Qwen1.5B 0.813 BiLSTM 0.888
+  [sn_past_participle] P: The actors paid in the school shouted . | H: The actors paid in the school . | LoRA 0.980 Qwen1.5B 0.977 BiLSTM 0.729
+  [sn_past_participle] P: The actors presented in the office danced . | H: The actors presented in the office . | LoRA 0.982 Qwen1.5B 0.903 BiLSTM 0.677
+  [sn_relative_clause_on_subject] P: The authors who contacted the lawyers avoided the banker . | H: The lawyers avoided the banker . | LoRA 0.970 Qwen1.5B 0.132 BiLSTM 0.954
+  [sn_NP/S] P: The tourist knew the judges performed . | H: The tourist knew the judges . | LoRA 0.983 Qwen1.5B 0.877 BiLSTM 0.967
+  [sn_NP/Z] P: While the artist paid the manager called the judge . | H: The artist paid the manager . | LoRA 0.977 Qwen1.5B 0.971 BiLSTM 0.773
+constituent: 1254 non-entailed items with P(ent) > 95% for all 3 LoRA seeds
+  [cn_disjunction] P: The author shouted , or the athletes resigned . | H: The author shouted . | LoRA 0.971 Qwen1.5B 0.996 BiLSTM 0.926
+  [cn_adverb] P: Probably the professor arrived . | H: The professor arrived . | LoRA 0.976 Qwen1.5B 0.969 BiLSTM 0.862
+  [cn_adverb] P: Supposedly the actor mentioned the professors . | H: The actor mentioned the professors . | LoRA 0.987 Qwen1.5B 0.964 BiLSTM 0.906
+  [cn_disjunction] P: The student saw the presidents , or the senators recommended the secretary . | H: The student saw the presidents . | LoRA 0.976 Qwen1.5B 0.982 BiLSTM 0.795
+  [cn_after_if_clause] P: If the tourist saw the lawyers , the actors advised the doctors . | H: The actors advised the doctors . | LoRA 0.974 Qwen1.5B 0.800 BiLSTM 0.959
+  [cn_adverb] P: Maybe the lawyers recognized the scientists . | H: The lawyers recognized the scientists . | LoRA 0.976 Qwen1.5B 0.967 BiLSTM 0.832

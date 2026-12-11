@@ -154,7 +154,8 @@ def set_logp() -> dict[tuple[str, str], list[np.ndarray]]:
             sp = json.loads(r.split)
             if sp["name"] in run.VALID + run.ROBUST and "bench" not in sp:
                 out.setdefault((name, sp["name"]), []).append(np.load(R / "preds" / f"{r.key}.npz")["logp"])
-    for _, r in df[df.adapter.notna()].iterrows():
+    final = {f"lora/{run.key(j)}" for j in __import__("lora").stages()["lora-cv"] if j["split"]["fold"] == 0}
+    for _, r in df[df.adapter.isin(final)].iterrows():     # the final adapters (not the size-fold ones)
         sp = json.loads(r.split)
         if "bench" not in sp:
             out.setdefault(("lora", sp["name"]), []).append(np.load(R / "preds" / f"{r.key}.npz")["logp"])

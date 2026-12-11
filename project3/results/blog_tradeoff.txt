@@ -1,0 +1,6 @@
+P2 pool: MNLI-m 65.1, HANS entailed 94.1, not entailed 8.0, gap +86.1
+P2 BiLSTM: MNLI-m 72.0, HANS entailed 97.4, not entailed 4.1, gap +93.3
+Qwen 0.5B, 0-shot: MNLI-m 65.6, HANS entailed 48.8, not entailed 78.7, gap -30.0
+OLMo-2 1B, 1-shot: MNLI-m 75.7, HANS entailed 63.0, not entailed 65.8, gap -2.8
+Qwen 1.5B, 0-shot: MNLI-m 78.3, HANS entailed 90.1, not entailed 49.1, gap +41.0
+Qwen 0.5B + LoRA: MNLI-m 86.8, HANS entailed 98.4, not entailed 31.6, gap +66.7
